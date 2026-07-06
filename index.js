@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { buildSearchParams } from "./lib/params.js";
-import { getServerInfo } from "./lib/server-info.js";
+import { getServerMetadata } from "./lib/server-info.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const credentialsPath = join(__dirname, "credentials.json");
@@ -91,7 +91,7 @@ server.tool(
   "Return this server's name and version.",
   {},
   () => {
-    const info = getServerInfo();
+    const info = getServerMetadata();
     return {
       content: [{ type: "text", text: JSON.stringify(info, null, 2) }],
     };
