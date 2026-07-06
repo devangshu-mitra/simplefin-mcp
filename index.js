@@ -9,6 +9,7 @@ import { z } from "zod";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { buildSearchParams } from "./lib/params.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const credentialsPath = join(__dirname, "credentials.json");
@@ -33,14 +34,7 @@ async function simplefinGet(path, params = {}) {
   const auth = Buffer.from(`${parsed.username}:${parsed.password}`).toString("base64");
 
   const target = new URL(parsed.origin + parsed.pathname + path);
-  for (const [key, value] of Object.entries(params)) {
-    if (value === undefined) continue;
-    if (Array.isArray(value)) {
-      for (const v of value) target.searchParams.append(key, String(v));
-    } else {
-      target.searchParams.set(key, String(value));
-    }
-  }
+  target.search = buildSearchParams(params).toString();
 
   const response = await fetch(target, {
     headers: { Authorization: `Basic ${auth}` },
