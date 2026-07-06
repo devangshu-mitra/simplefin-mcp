@@ -19,7 +19,8 @@ protocol itself has no write operations to expose. This server cannot move money
 3. Claim the token: `npm run claim -- "<your setup token>"`
    This writes `credentials.json` (mode 600, git-ignored) with your permanent Access URL.
    The setup token is single-use - if this fails because it was already claimed, generate
-   a fresh one from your bridge.
+   a fresh one from your bridge. Pass `--dry-run` to verify a token decodes to a claim URL
+   without actually claiming it (prints the host only, makes no network call).
 4. Register this server in your MCP client config (e.g. Claude Code's `.mcp.json` or
    `claude mcp add`), pointing at `node index.js` in this directory.
 
