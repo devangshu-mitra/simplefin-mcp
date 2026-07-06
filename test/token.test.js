@@ -10,3 +10,8 @@ test("decodes a base64 claim URL", () => {
 test("rejects non-URL tokens", () => {
   assert.throws(() => decodeSetupToken(Buffer.from("not a url").toString("base64")));
 });
+
+test("rejects plaintext http URLs", () => {
+  const url = "http://example.org/simplefin/claim/ABC";
+  assert.throws(() => decodeSetupToken(Buffer.from(url).toString("base64")));
+});
